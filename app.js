@@ -126,6 +126,8 @@ function animate() {
         knot.rotation.y += 0.01;
         wireframeKnot.rotation.x += 0.01;
         wireframeKnot.rotation.y += 0.01;
+        particles.rotation.x -= 0.005;
+        particles.rotation.y -= 0.005;
     }
     renderer.render(scene, camera);
 }
