@@ -76,6 +76,29 @@ const particles = new THREE.Points(particleGeometry, particleMaterial);
 particles.position.y = 0.5;
 markerRoot.add(particles);
 
+const canvas = document.createElement('canvas');
+canvas.width = 512;
+canvas.height = 256;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#0055ff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillStyle = '#ffffff';
+ctx.font = 'bold 40px sans-serif';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText('Bercel - Engineer', canvas.width / 2, canvas.height / 2);
+
+const canvasTexture = new THREE.CanvasTexture(canvas);
+const planeGeometry = new THREE.PlaneGeometry(1.5, 0.75);
+const planeMaterial = new THREE.MeshBasicMaterial({
+    map: canvasTexture,
+    side: THREE.DoubleSide
+});
+const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+plane.rotation.x = -Math.PI / 2;
+plane.position.y = 0.01;
+markerRoot.add(plane);
+
 const cube = knot;
 
 function onResize() {
