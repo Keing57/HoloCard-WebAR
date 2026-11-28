@@ -35,7 +35,11 @@ scene.add(markerRoot);
 
 const markerControls = new THREEx.ArMarkerControls(arToolkitContext, markerRoot, {
     type: 'pattern',
-    patternUrl: 'https://raw.githack.com/AR-js-org/AR.js/master/data/data/patt.hiro'
+    patternUrl: 'https://raw.githack.com/AR-js-org/AR.js/master/data/data/patt.hiro',
+    smooth: true,
+    smoothCount: 5,
+    smoothTolerance: 0.01,
+    smoothThreshold: 2
 });
 
 const knotGeometry = new THREE.TorusKnotGeometry(0.3, 0.1, 64, 16);
