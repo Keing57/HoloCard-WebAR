@@ -105,6 +105,9 @@ markerRoot.add(plane);
 
 const cube = knot;
 
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
 function onResize() {
     renderer.setSize(window.innerWidth, window.innerHeight);
     arToolkitSource.onResizeElement();
