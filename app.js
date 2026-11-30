@@ -108,6 +108,17 @@ const cube = knot;
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
+function onPointerDown(event) {
+    const clientX = (event.touches && event.touches.length > 0) ? event.touches[0].clientX : event.clientX;
+    const clientY = (event.touches && event.touches.length > 0) ? event.touches[0].clientY : event.clientY;
+    mouse.x = (clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+}
+
+window.addEventListener('touchstart', onPointerDown);
+window.addEventListener('mousedown', onPointerDown);
+
 function onResize() {
     renderer.setSize(window.innerWidth, window.innerHeight);
     arToolkitSource.onResizeElement();
