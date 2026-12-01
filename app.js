@@ -114,6 +114,10 @@ function onPointerDown(event) {
     mouse.x = (clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(clientY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObjects([knot]);
+    if (intersects.length > 0) {
+        knot.material.color.setHex(Math.random() * 0xffffff);
+    }
 }
 
 window.addEventListener('touchstart', onPointerDown);
