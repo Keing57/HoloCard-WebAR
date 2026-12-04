@@ -105,6 +105,30 @@ markerRoot.add(plane);
 
 const cube = knot;
 
+const linkedinGeometry = new THREE.SphereGeometry(0.1, 32, 32);
+const linkedinMaterial = new THREE.MeshStandardMaterial({
+    color: 0x0077b5
+});
+const linkedinSphere = new THREE.Mesh(linkedinGeometry, linkedinMaterial);
+linkedinSphere.name = 'LinkedIn';
+linkedinSphere.userData = { name: 'LinkedIn', url: 'https://www.linkedin.com' };
+linkedinSphere.position.set(-0.6, 0.5, 0);
+markerRoot.add(linkedinSphere);
+
+const githubGeometry = new THREE.SphereGeometry(0.1, 32, 32);
+const githubMaterial = new THREE.MeshStandardMaterial({
+    color: 0x000000
+});
+const githubSphere = new THREE.Mesh(githubGeometry, githubMaterial);
+githubSphere.name = 'GitHub';
+githubSphere.userData = { name: 'GitHub', url: 'https://github.com' };
+githubSphere.position.set(0.6, 0.5, 0);
+markerRoot.add(githubSphere);
+
+const sphere1 = linkedinSphere;
+const sphere2 = githubSphere;
+const interactables = [linkedinSphere, githubSphere];
+
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
@@ -114,10 +138,11 @@ function onPointerDown(event) {
     mouse.x = (clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(clientY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
-    const intersects = raycaster.intersectObjects([knot]);
-    if (intersects.length > 0) {
+    const knotIntersects = raycaster.intersectObjects([knot]);
+    if (knotIntersects.length > 0) {
         knot.material.color.setHex(Math.random() * 0xffffff);
     }
+    const intersects = raycaster.intersectObjects(interactables);
 }
 
 window.addEventListener('touchstart', onPointerDown);
