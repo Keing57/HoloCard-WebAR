@@ -143,6 +143,14 @@ function onPointerDown(event) {
         knot.material.color.setHex(Math.random() * 0xffffff);
     }
     const intersects = raycaster.intersectObjects(interactables);
+    if (intersects.length > 0) {
+        const hit = intersects[0].object;
+        if (hit.name === 'LinkedIn') {
+            window.open('https://www.linkedin.com', '_blank');
+        } else if (hit.name === 'GitHub') {
+            window.open('https://github.com', '_blank');
+        }
+    }
 }
 
 window.addEventListener('touchstart', onPointerDown);
