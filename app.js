@@ -31,6 +31,7 @@ arToolkitContext.init(() => {
 });
 
 const markerRoot = new THREE.Group();
+markerRoot.scale.set(0, 0, 0);
 scene.add(markerRoot);
 
 const markerControls = new THREEx.ArMarkerControls(arToolkitContext, markerRoot, {
@@ -194,19 +195,41 @@ window.addEventListener('camera-error', () => {
     }
 });
 
+const clock = new THREE.Clock();
+let lastMarkerVisible = false;
+let animProgress = 0;
+const animDuration = 0.5;
+
 function animate() {
     requestAnimationFrame(animate);
+    const delta = Math.min(clock.getDelta(), 0.1);
     if (arToolkitSource.ready) {
         arToolkitContext.update(arToolkitSource.domElement);
     }
     if (markerRoot.visible) {
+        if (!lastMarkerVisible) {
+            animProgress = 0;
+            markerRoot.scale.set(0, 0, 0);
+        }
+        if (animProgress < 1) {
+            animProgress += delta / animDuration;
+            if (animProgress > 1) {
+                animProgress = 1;
+            }
+            const scale = 1 - Math.pow(1 - animProgress, 3);
+            markerRoot.scale.set(scale, scale, scale);
+        }
         knot.rotation.x += 0.01;
         knot.rotation.y += 0.01;
         wireframeKnot.rotation.x += 0.01;
         wireframeKnot.rotation.y += 0.01;
         particles.rotation.x -= 0.005;
         particles.rotation.y -= 0.005;
+    } else {
+        animProgress = 0;
+        markerRoot.scale.set(0, 0, 0);
     }
+    lastMarkerVisible = markerRoot.visible;
     renderer.render(scene, camera);
 }
 
