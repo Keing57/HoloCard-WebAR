@@ -179,9 +179,12 @@ window.addEventListener('orientationchange', () => {
     setTimeout(onResize, 100);
 });
 
+let hasCameraError = false;
+
 arToolkitSource.init(() => {
     onResize();
 }, (err) => {
+    hasCameraError = true;
     const ui = document.getElementById('ui') || document.querySelector('.ui');
     if (ui) {
         ui.textContent = 'Hiba: A kamera hozzáférés le van tiltva!';
@@ -189,6 +192,7 @@ arToolkitSource.init(() => {
 });
 
 window.addEventListener('camera-error', () => {
+    hasCameraError = true;
     const ui = document.getElementById('ui') || document.querySelector('.ui');
     if (ui) {
         ui.textContent = 'Hiba: A kamera hozzáférés le van tiltva!';
@@ -206,7 +210,11 @@ function animate() {
     if (arToolkitSource.ready) {
         arToolkitContext.update(arToolkitSource.domElement);
     }
+    const ui = document.getElementById('ui') || document.querySelector('.ui');
     if (markerRoot.visible) {
+        if (!hasCameraError && ui && ui.textContent !== 'Érintsd meg az alakzatokat!') {
+            ui.textContent = 'Érintsd meg az alakzatokat!';
+        }
         if (!lastMarkerVisible) {
             animProgress = 0;
             markerRoot.scale.set(0, 0, 0);
@@ -226,6 +234,9 @@ function animate() {
         particles.rotation.x -= 0.005;
         particles.rotation.y -= 0.005;
     } else {
+        if (!hasCameraError && ui && ui.textContent !== 'Keresem a markert...') {
+            ui.textContent = 'Keresem a markert...';
+        }
         animProgress = 0;
         markerRoot.scale.set(0, 0, 0);
     }
